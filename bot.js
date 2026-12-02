@@ -5,7 +5,7 @@ const BAD_WORDS = ['porn', 'xxx', 'sex', 'nude', 'naked', 'pussy', 'dick', 'cum'
 const ALLOW_ADMINS_TO_SEND_LINKS = true // set false if even admins can't send links
 
 async function start() {
-  const { state, saveCreds } = await useMultiFileAuthState('auth')
+  const { state, saveCreds } = await useMultiFileAuthState('auth2')
   const sock = makeWASocket({
   auth: state,
   printQRInTerminal: false,
