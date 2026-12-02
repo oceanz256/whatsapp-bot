@@ -11,21 +11,16 @@ async function start() {
   printQRInTerminal: false,
   browser: ["Ubuntu", "Chrome", "20.0.04"]
 })
-  let pairingDone = false
-sock.ev.on('connection.update', async (update) => {
-  if (!sock.authState.creds.registered && !pairingDone && update.connection === 'connecting') {
-    pairingDone = true
-    setTimeout(async () => {
-      try {
-        const code = await sock.requestPairingCode("256751052383")
-        console.log("PAIRING CODE:", code)
-      } catch (e) {
-        console.log("Pairing failed, retrying...", e.message)
-        setTimeout(() => { pairingDone = false }, 10000)
-      }
-    }, 20000)
-  }
-})
+if (!sock.authState.creds.registered) {
+  setTimeout(async () => {
+    try {
+      const code = await sock.requestPairingCode("256751052383")
+      console.log("PAIRING CODE:", code)
+    } catch (e) {
+      console.log("Pairing failed:", e.message)
+    }
+  }, 3000)
+}
 
   sock.ev.on('creds.update', saveCreds)
 
