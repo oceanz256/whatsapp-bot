@@ -6,7 +6,14 @@ const ALLOW_ADMINS_TO_SEND_LINKS = true // set false if even admins can't send l
 
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState('auth')
-  const sock = makeWASocket({ auth: state, printQRInTerminal: true })
+  const sock = makeWASocket({ auth: state })
+  if (!sock.authState.creds.registered) {
+  const phone = "256751052383"
+  setTimeout(async () => {
+    const code = await sock.requestPairingCode(phone)
+    console.log("PAIRING CODE:", code)
+  }, 3000)
+}
   sock.ev.on('creds.update', saveCreds)
 
   sock.ev.on('messages.upsert', async ({ messages }) => {
