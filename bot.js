@@ -6,6 +6,11 @@ const ALLOW_ADMINS_TO_SEND_LINKS = true // set false if even admins can't send l
 
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState('auth')
+  const sock = makeWASocket({
+  auth: state,
+  printQRInTerminal: false,
+  browser: ["Ubuntu", "Chrome", "20.0.04"]
+})
   let pairingDone = false
 sock.ev.on('connection.update', async (update) => {
   if (!sock.authState.creds.registered && !pairingDone && update.connection === 'connecting') {
