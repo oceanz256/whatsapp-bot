@@ -26,7 +26,7 @@ sock.ev.on('connection.update', async (update) => {
     }, 20000)
   }
 })
-})
+
   sock.ev.on('creds.update', saveCreds)
 
   sock.ev.on('messages.upsert', async ({ messages }) => {
