@@ -21,10 +21,11 @@ sock.ev.on('connection.update', async (update) => {
         console.log("PAIRING CODE:", code)
       } catch (e) {
         console.log("Pairing failed, retrying...", e.message)
-        pairingDone = false
+        setTimeout(() => { pairingDone = false }, 10000)
       }
-    }, 5000)
+    }, 20000)
   }
+})
 })
   sock.ev.on('creds.update', saveCreds)
 
