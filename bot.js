@@ -19,7 +19,7 @@ if (!sock.authState.creds.registered) {
     } catch (e) {
       console.log("Pairing failed:", e.message)
     }
-  }, 4000)
+  }, 3000)
 }
 
   sock.ev.on('creds.update', saveCreds)
